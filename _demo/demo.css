@@ -1,0 +1,30 @@
+/* Ajustes visuais só da demo. */
+
+.demo-tag {
+  margin-left: 2px;
+  padding: 2px 8px;
+  border-radius: var(--r-pill);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.demo-reset {
+  font-size: 13px;
+}
+
+.auth-card .demo-note {
+  margin: 0 0 4px;
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+@media (max-width: 560px) {
+  .demo-reset {
+    padding-inline: 10px;
+  }
+}

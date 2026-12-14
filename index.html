@@ -1,0 +1,960 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <title>Portaria — demo</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="demo.css" />
+    <meta name="description" content="Demonstração do Portaria, sistema de portaria para condomínios. Todos os dados são fictícios." />
+  </head>
+  <body class="is-locked is-checking">
+    <header class="appbar">
+      <div class="appbar-inner">
+        <div class="appbar-row">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">P</span>
+            <span class="brand-name">Portaria</span>
+            <span class="demo-tag">demo</span>
+          </div>
+
+          <div class="appbar-actions">
+            <span class="clock" id="clock" aria-hidden="true"></span>
+            <button type="button" class="btn ghost demo-reset" id="btn-demo-reset" hidden>Restaurar dados</button>
+            <button
+              type="button"
+              class="btn ghost icon-only"
+              id="btn-signout"
+              aria-label="Sair"
+              title="Sair"
+              hidden
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M15 4h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3" />
+                <path d="M10 8l-4 4 4 4" />
+                <path d="M14 12H6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="tabs-wrap">
+        <nav class="tabs" id="tabs" aria-label="Seções">
+          <button type="button" class="tab is-active" data-tab="dashboard">
+            Painel
+          </button>
+          <button type="button" class="tab" data-tab="residents">
+            Moradores
+          </button>
+          <button type="button" class="tab" data-tab="vehicles">
+            Veículos
+          </button>
+          <button type="button" class="tab" data-tab="visitors">
+            Visitantes
+          </button>
+          <button type="button" class="tab" data-tab="packages">
+            Encomendas
+          </button>
+        </nav>
+      </div>
+
+      <!-- ============ PAINEL ============ -->
+      <section class="view" data-view="dashboard">
+        <section class="panel stats-panel">
+          <div class="stats-grid">
+            <article class="stat">
+              <span class="stat-label">Moradores</span>
+              <strong class="stat-value" id="stat-residents">0</strong>
+            </article>
+            <article class="stat">
+              <span class="stat-label">Veículos</span>
+              <strong class="stat-value" id="stat-vehicles">0</strong>
+            </article>
+            <article class="stat stat-accent">
+              <span class="stat-label">Visitantes no condomínio</span>
+              <strong class="stat-value" id="stat-visitors">0</strong>
+            </article>
+            <article class="stat">
+              <span class="stat-label">Encomendas pendentes</span>
+              <strong class="stat-value" id="stat-packages">0</strong>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Ações rápidas</h2>
+          </div>
+          <div class="quick-grid">
+            <button type="button" class="quick" data-quick="new-visit">
+              <span class="quick-icon">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="8.5" cy="12" r="3.5" />
+                  <path d="M12 12h8" />
+                  <path d="M17.5 12v3" />
+                  <path d="M20 12v2" />
+                </svg>
+              </span>
+              <span class="quick-label">Registrar visita</span>
+            </button>
+            <button type="button" class="quick" data-quick="new-package">
+              <span class="quick-icon">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 3.8l7.2 3.9v8.6L12 20.2 4.8 16.3V7.7L12 3.8z" />
+                  <path d="M4.8 7.7L12 11.6l7.2-3.9" />
+                  <path d="M12 11.6v8.6" />
+                </svg>
+              </span>
+              <span class="quick-label">Registrar encomenda</span>
+            </button>
+            <button type="button" class="quick" data-quick="new-resident">
+              <span class="quick-icon">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="8.5" r="3.5" />
+                  <path d="M5.5 20c0-3.4 2.9-5.6 6.5-5.6s6.5 2.2 6.5 5.6" />
+                </svg>
+              </span>
+              <span class="quick-label">Novo morador</span>
+            </button>
+            <button type="button" class="quick" data-quick="new-vehicle">
+              <span class="quick-icon">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M4 16v-3.2c0-.5.2-1 .5-1.4l1.4-1.9c.4-.5.9-.8 1.5-.8h9.2c.6 0 1.2.3 1.5.8l1.4 1.9c.3.4.5.9.5 1.4V16"
+                  />
+                  <path d="M4 16h16" />
+                  <circle cx="7.8" cy="16.6" r="1.6" />
+                  <circle cx="16.2" cy="16.6" r="1.6" />
+                </svg>
+              </span>
+              <span class="quick-label">Adicionar veículo</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Busca rápida</h2>
+            <span class="hint"
+              >Nome, bloco/apto (8/14, 8-14, 8 14), telefone, documento ou
+              placa</span
+            >
+          </div>
+          <input
+            id="quick-search"
+            class="search-input"
+            placeholder="Localizar morador, veículo ou visitante..."
+            autocomplete="off"
+          />
+          <div id="quick-results" class="quick-results"></div>
+        </section>
+
+        <div class="split">
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Visitantes no condomínio</h2>
+            </div>
+            <ul id="dash-visitors" class="mini-list"></ul>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Encomendas pendentes</h2>
+            </div>
+            <ul id="dash-packages" class="mini-list"></ul>
+          </section>
+        </div>
+      </section>
+
+      <!-- ============ MORADORES ============ -->
+      <section class="view" data-view="residents" hidden>
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Moradores</h2>
+            <button type="button" class="btn" id="btn-new-resident">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M12 5v14" />
+                <path d="M5 12h14" />
+              </svg>
+              Novo morador
+            </button>
+          </div>
+
+          <div class="filters-grid">
+            <label>
+              Buscar
+              <input
+                id="resident-search"
+                placeholder="Nome, apartamento, telefone..."
+              />
+            </label>
+            <label>
+              Bloco
+              <select id="resident-filter-block"></select>
+            </label>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Morador</th>
+                  <th>Bloco</th>
+                  <th>Apto</th>
+                  <th>Telefone</th>
+                  <th>Veículos</th>
+                  <th>Observações</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="residents-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- ============ VEÍCULOS ============ -->
+      <section class="view" data-view="vehicles" hidden>
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Veículos</h2>
+            <button type="button" class="btn" id="btn-new-vehicle">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M12 5v14" />
+                <path d="M5 12h14" />
+              </svg>
+              Adicionar veículo
+            </button>
+          </div>
+
+          <div class="filters-grid">
+            <label>
+              Buscar
+              <input id="vehicle-search" placeholder="Placa, modelo, cor..." />
+            </label>
+            <label>
+              Morador
+              <select id="vehicle-filter-resident"></select>
+            </label>
+            <label>
+              Tipo
+              <select id="vehicle-filter-type"></select>
+            </label>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Placa</th>
+                  <th>Veículo</th>
+                  <th>Tipo</th>
+                  <th>Morador</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="vehicles-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- ============ VISITANTES ============ -->
+      <section class="view" data-view="visitors" hidden>
+        <div
+          class="segmented"
+          id="visitor-subnav"
+          role="group"
+          aria-label="Seção"
+        >
+          <button
+            type="button"
+            class="segmented-btn is-active"
+            data-visitor-view="profiles"
+          >
+            Visitantes
+          </button>
+          <button
+            type="button"
+            class="segmented-btn"
+            data-visitor-view="visits"
+          >
+            Histórico
+          </button>
+        </div>
+
+        <!-- Perfis de visitantes -->
+        <section class="panel" id="visitor-profiles">
+          <div class="panel-head">
+            <h2>Visitantes</h2>
+            <button type="button" class="btn" id="btn-new-visitor">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M12 5v14" />
+                <path d="M5 12h14" />
+              </svg>
+              Novo visitante
+            </button>
+          </div>
+
+          <div class="filters-grid">
+            <label>
+              Buscar
+              <input
+                id="visitor-search"
+                placeholder="Nome, documento, telefone ou placa..."
+              />
+            </label>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Visitante</th>
+                  <th>Telefone</th>
+                  <th>Placa</th>
+                  <th>Visitas</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="visitors-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Histórico de visitas -->
+        <div id="visitor-visits" hidden>
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Histórico</h2>
+              <button type="button" class="btn" id="btn-new-visit">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 5v14" />
+                  <path d="M5 12h14" />
+                </svg>
+                Registrar visita
+              </button>
+            </div>
+
+            <div class="filters-grid">
+              <label>
+                Buscar
+                <input
+                  id="visit-search"
+                  placeholder="Visitante, destino, documento ou placa..."
+                />
+              </label>
+            </div>
+
+            <!-- Quem está no condomínio agora -->
+            <div class="subsection">
+              <div class="subsection-head">
+                <h3>Visitas ativas</h3>
+                <span class="hint" id="visits-active-count"></span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Visitante</th>
+                      <th>Destino</th>
+                      <th>Placa</th>
+                      <th>Entrada</th>
+                      <th>Saída</th>
+                      <th>Situação</th>
+                      <th>Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody id="visits-active-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Autorizadas e já encerradas -->
+            <div class="subsection">
+              <div class="subsection-head">
+                <h3>Demais visitas</h3>
+                <span class="hint" id="visits-history-count"></span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Visitante</th>
+                      <th>Destino</th>
+                      <th>Placa</th>
+                      <th>Entrada</th>
+                      <th>Saída</th>
+                      <th>Situação</th>
+                      <th>Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody id="visits-history-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ============ ENCOMENDAS ============ -->
+      <section class="view" data-view="packages" hidden>
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Encomendas</h2>
+            <button type="button" class="btn" id="btn-new-package">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M12 5v14" />
+                <path d="M5 12h14" />
+              </svg>
+              Registrar encomenda
+            </button>
+          </div>
+
+          <div class="filters-grid">
+            <label>
+              Buscar
+              <input
+                id="package-search"
+                placeholder="Morador, transportadora, código..."
+              />
+            </label>
+            <label>
+              Situação
+              <select id="package-filter-status">
+                <option value="">Todas</option>
+                <option value="pending">Pendentes</option>
+                <option value="delivered">Entregues</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Destino</th>
+                  <th>Transportadora</th>
+                  <th>Código</th>
+                  <th>Recebido</th>
+                  <th>Entrega</th>
+                  <th>Situação</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="packages-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <!-- ============ MODAL: MORADOR ============ -->
+    <div id="resident-modal" class="modal" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true">
+        <div class="modal-header">
+          <h3 id="resident-modal-title">Novo morador</h3>
+          <button
+            type="button"
+            class="icon-btn"
+            data-close="resident-modal"
+            aria-label="Fechar"
+          >
+            ×
+          </button>
+        </div>
+
+        <form id="resident-form" class="grid-form">
+          <label>
+            Nome completo
+            <input id="resident-name" required maxlength="120" />
+          </label>
+          <label>
+            Tipo
+            <select id="resident-type">
+              <option value="proprietario">Proprietário</option>
+              <option value="inquilino">Inquilino</option>
+            </select>
+          </label>
+          <label>
+            Bloco
+            <select id="resident-block" required></select>
+          </label>
+          <label>
+            Apartamento
+            <select id="resident-apartment" required></select>
+          </label>
+          <label>
+            Telefone
+            <input
+              id="resident-phone"
+              maxlength="20"
+              placeholder="(00) 00000-0000"
+            />
+          </label>
+          <label>
+            E-mail
+            <input id="resident-email" type="email" maxlength="120" />
+          </label>
+
+          <label class="checkbox-row full-row">
+            <input type="checkbox" id="resident-has-vehicle" />
+            Possui veículo
+          </label>
+
+          <div class="field-group full-row" id="resident-vehicle-block" hidden>
+            <span class="field-group-title">Veículo</span>
+            <div class="grid-form">
+              <label>
+                Placa
+                <input
+                  id="resident-vehicle-plate"
+                  maxlength="10"
+                  placeholder="ABC1D23"
+                />
+              </label>
+              <label>
+                Tipo
+                <select id="resident-vehicle-type"></select>
+              </label>
+              <label>
+                Modelo
+                <input id="resident-vehicle-model" maxlength="60" />
+              </label>
+              <label>
+                Cor
+                <input id="resident-vehicle-color" maxlength="30" />
+              </label>
+            </div>
+            <span class="hint" id="resident-vehicle-hint"></span>
+          </div>
+
+          <label class="full-row">
+            Observações
+            <textarea id="resident-notes" rows="2" maxlength="400"></textarea>
+          </label>
+
+          <div class="actions full-row">
+            <button type="submit" class="btn" id="resident-submit">
+              Salvar
+            </button>
+            <button
+              type="button"
+              class="btn danger"
+              id="resident-delete"
+              hidden
+            >
+              Excluir
+            </button>
+          </div>
+          <input type="hidden" id="resident-id" />
+        </form>
+      </div>
+    </div>
+
+    <!-- ============ MODAL: VEÍCULO ============ -->
+    <div id="vehicle-modal" class="modal" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true">
+        <div class="modal-header">
+          <h3 id="vehicle-modal-title">Adicionar veículo</h3>
+          <button
+            type="button"
+            class="icon-btn"
+            data-close="vehicle-modal"
+            aria-label="Fechar"
+          >
+            ×
+          </button>
+        </div>
+
+        <form id="vehicle-form" class="grid-form">
+          <label class="full-row">
+            Morador
+            <select id="vehicle-resident"></select>
+          </label>
+          <label>
+            Placa
+            <input
+              id="vehicle-plate"
+              required
+              maxlength="10"
+              placeholder="ABC1D23"
+            />
+          </label>
+          <label>
+            Tipo
+            <select id="vehicle-type" required></select>
+          </label>
+          <label>
+            Modelo
+            <input id="vehicle-model" required maxlength="60" />
+          </label>
+          <label>
+            Cor
+            <input id="vehicle-color" required maxlength="30" />
+          </label>
+          <label class="full-row">
+            Observações
+            <textarea id="vehicle-notes" rows="2" maxlength="400"></textarea>
+          </label>
+
+          <div class="actions full-row">
+            <button type="submit" class="btn" id="vehicle-submit">
+              Salvar
+            </button>
+            <button type="button" class="btn danger" id="vehicle-delete" hidden>
+              Excluir
+            </button>
+          </div>
+          <input type="hidden" id="vehicle-id" />
+        </form>
+      </div>
+    </div>
+
+    <!-- ============ MODAL: VISITANTE (cadastro) ============ -->
+    <div id="visitor-modal" class="modal" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true">
+        <div class="modal-header">
+          <h3 id="visitor-modal-title">Novo visitante</h3>
+          <button
+            type="button"
+            class="icon-btn"
+            data-close="visitor-modal"
+            aria-label="Fechar"
+          >
+            ×
+          </button>
+        </div>
+
+        <form id="visitor-form" class="grid-form">
+          <label>
+            Nome
+            <input id="visitor-name" required maxlength="120" />
+          </label>
+          <label>
+            Documento
+            <input
+              id="visitor-document"
+              maxlength="30"
+              placeholder="RG ou CPF"
+            />
+          </label>
+          <label>
+            Telefone
+            <input
+              id="visitor-phone"
+              maxlength="20"
+              placeholder="(00) 00000-0000"
+            />
+          </label>
+          <label>
+            Placa do veículo
+            <input id="visitor-plate" maxlength="10" placeholder="ABC1D23" />
+          </label>
+          <label class="full-row">
+            Observações
+            <textarea id="visitor-notes" rows="2" maxlength="400"></textarea>
+          </label>
+
+          <div class="actions full-row">
+            <button type="submit" class="btn" id="visitor-submit">
+              Salvar
+            </button>
+            <button type="button" class="btn danger" id="visitor-delete" hidden>
+              Excluir
+            </button>
+          </div>
+          <input type="hidden" id="visitor-id" />
+        </form>
+      </div>
+    </div>
+
+    <!-- ============ MODAL: VISITA (movimento) ============ -->
+    <div id="visit-modal" class="modal" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true">
+        <div class="modal-header">
+          <h3 id="visit-modal-title">Registrar visita</h3>
+          <button
+            type="button"
+            class="icon-btn"
+            data-close="visit-modal"
+            aria-label="Fechar"
+          >
+            ×
+          </button>
+        </div>
+
+        <form id="visit-form" class="grid-form">
+          <div class="full-row">
+            <div
+              class="segmented"
+              id="visit-mode-switch"
+              role="group"
+              aria-label="Visitante"
+            >
+              <button
+                type="button"
+                class="segmented-btn is-active"
+                data-visit-mode="existing"
+              >
+                Já cadastrado
+              </button>
+              <button type="button" class="segmented-btn" data-visit-mode="new">
+                Novo visitante
+              </button>
+            </div>
+          </div>
+
+          <label class="full-row" id="visit-existing-block">
+            Visitante
+            <select id="visit-visitor"></select>
+          </label>
+
+          <div class="full-row" id="visit-new-block" hidden>
+            <div class="grid-form">
+              <label>
+                Nome
+                <input id="visit-new-name" maxlength="120" />
+              </label>
+              <label>
+                Documento
+                <input
+                  id="visit-new-document"
+                  maxlength="30"
+                  placeholder="RG ou CPF"
+                />
+              </label>
+              <label>
+                Telefone
+                <input
+                  id="visit-new-phone"
+                  maxlength="20"
+                  placeholder="(00) 00000-0000"
+                />
+              </label>
+              <label>
+                Placa
+                <input
+                  id="visit-new-plate"
+                  maxlength="10"
+                  placeholder="ABC1D23"
+                />
+              </label>
+            </div>
+          </div>
+
+          <label>
+            Destino
+            <select id="visit-resident"></select>
+          </label>
+          <label>
+            Motivo
+            <select id="visit-purpose"></select>
+          </label>
+          <label class="full-row">
+            Observações
+            <textarea id="visit-notes" rows="2" maxlength="400"></textarea>
+          </label>
+
+          <div class="actions full-row">
+            <button type="submit" class="btn" id="visit-submit">Salvar</button>
+            <button type="button" class="btn danger" id="visit-delete" hidden>
+              Excluir
+            </button>
+          </div>
+          <input type="hidden" id="visit-id" />
+        </form>
+      </div>
+    </div>
+
+    <!-- ============ MODAL: ENCOMENDA ============ -->
+    <div id="package-modal" class="modal" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true">
+        <div class="modal-header">
+          <h3 id="package-modal-title">Registrar encomenda</h3>
+          <button
+            type="button"
+            class="icon-btn"
+            data-close="package-modal"
+            aria-label="Fechar"
+          >
+            ×
+          </button>
+        </div>
+
+        <form id="package-form" class="grid-form">
+          <label class="full-row">
+            Destino
+            <select id="package-resident"></select>
+          </label>
+          <label>
+            Transportadora
+            <input
+              id="package-carrier"
+              maxlength="60"
+              placeholder="Mercado Livre"
+            />
+          </label>
+          <label>
+            Código de rastreio
+            <input id="package-tracking" maxlength="60" />
+          </label>
+          <label class="full-row">
+            Descrição
+            <input
+              id="package-description"
+              maxlength="120"
+              placeholder="Caixa pequena"
+            />
+          </label>
+          <label class="full-row">
+            Observações
+            <textarea id="package-notes" rows="2" maxlength="400"></textarea>
+          </label>
+
+          <div class="actions full-row">
+            <button type="submit" class="btn" id="package-submit">
+              Salvar
+            </button>
+            <button type="button" class="btn danger" id="package-delete" hidden>
+              Excluir
+            </button>
+          </div>
+          <input type="hidden" id="package-id" />
+        </form>
+      </div>
+    </div>
+
+    <!-- ============ MODAL: CONFIRMAÇÃO ============ -->
+    <div id="confirm-modal" class="modal" hidden>
+      <div class="modal-card modal-small" role="dialog" aria-modal="true">
+        <div class="modal-header">
+          <h3 id="confirm-title">Confirmação</h3>
+        </div>
+        <p id="confirm-message" class="modal-subtitle"></p>
+        <div class="actions end">
+          <button type="button" class="btn secondary" id="confirm-cancel">
+            Cancelar
+          </button>
+          <button type="button" class="btn" id="confirm-ok">Confirmar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ TELA DE ACESSO ============ -->
+    <div id="auth-gate" class="auth-gate">
+      <!-- Enquanto o Firebase restaura a sessão -->
+      <div class="auth-splash">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <span class="auth-spinner" aria-hidden="true"></span>
+      </div>
+
+      <form id="auth-form" class="auth-card">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <h1>Portaria</h1>
+        <p class="auth-subtitle">Demonstração com dados fictícios</p>
+        <p class="demo-note">
+          Sistema de portaria para condomínios: moradores, veículos, visitantes e
+          encomendas. Tudo o que você fizer fica só neste navegador.
+        </p>
+
+        <button type="submit" class="btn" id="auth-submit">Entrar na demo</button>
+      </form>
+    </div>
+
+    <div id="toasts" class="toasts" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Firebase SDK (ES modules via CDN) -->
+
+    <script type="module" src="js/utils.js"></script>
+    <script type="module" src="js/store.js"></script>
+    <script type="module" src="js/ui.js"></script>
+    <script type="module" src="js/residents.js"></script>
+    <script type="module" src="js/vehicles.js"></script>
+    <script type="module" src="js/visitors.js"></script>
+    <script type="module" src="js/visits.js"></script>
+    <script type="module" src="js/packages.js"></script>
+    <script type="module" src="js/dashboard.js"></script>
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
