@@ -1,5 +1,7 @@
 # Portaria — demo
 
+🔗 **Acesse:** [portaria-demo.netlify.app](https://portaria-demo.netlify.app/) — entre direto pelo botão "Entrar na demo", sem cadastro.
+
 Demonstração do **Portaria**, um sistema de portaria para condomínios: cadastro de moradores e veículos, controle de visitantes (autorizado → dentro → saiu) e registro de encomendas.
 
 O app original usa Firebase (Auth + Firestore com cache offline) e está em testes numa empresa. Esta versão roda **sem servidor**: os dados são fictícios e ficam no `localStorage` de quem visita, então dá para cadastrar, editar e apagar à vontade. O botão **Restaurar dados** volta ao estado inicial.
